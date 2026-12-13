@@ -7,7 +7,7 @@ on:
   #   - cron: "0 6 * * 6" # Every Saturday 6 AM
 jobs:
   formatting:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Download source
         uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
@@ -22,7 +22,7 @@ jobs:
       - name: Check linting
         run: ./bin/ameba 
   sqlite-spec:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -45,7 +45,7 @@ jobs:
           SQLITE_DATABASE_URL: sqlite3:./granite.db
           SQLITE_REPLICA_URL: sqlite3:./granite_replica.db
   mysql-spec:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -84,7 +84,7 @@ jobs:
           MYSQL_DATABASE_URL: mysql://granite:password@localhost:3306/granite_db
           MYSQL_REPLICA_URL: mysql://granite:password@localhost:3306/granite_db
   psql-spec:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       max-parallel: 1
